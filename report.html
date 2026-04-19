@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Issue - Rwanda E-Solve</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">⚡ Rwanda E-Solve</a>
+
+            <div>
+                <a class="btn btn-outline-light me-2" href="index.html">Home</a>
+                <a class="btn btn-warning me-2" href="report.html">Report Issue</a>
+                
+                <a class="btn btn-outline-light" href="contact.html">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Form Section -->
+    <div class="container mt-5">
+        <h2 class="text-center mb-4">⚡ Report Electricity Issue</h2>
+
+        <form id="reportForm" class="p-4 border rounded shadow">
+
+            <!-- Name -->
+            <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-control" id="name" placeholder="Enter your name">
+            </div>
+                        <div class="mb-3">
+                <label class="form-label">your phone number </label>
+                <input type="NUMBER" class="form-control" id="number" placeholder="Enter your phone number">
+            </div>
+
+
+            <!-- District -->
+            <div class="mb-3">
+                <label class="form-label">District</label>
+                <select class="form-select" id="district" onchange="updateSectors()">
+                    <option value="">Select District</option>
+
+                    <option>Gasabo</option>
+                    <option>Kicukiro</option>
+                    <option>Nyarugenge</option>
+
+                    <option>Musanze</option>
+                    <option>Burera</option>
+                    <option>Gakenke</option>
+                    <option>Gicumbi</option>
+                    <option>Rulindo</option>
+
+                    <option>Huye</option>
+                    <option>Nyanza</option>
+                    <option>Gisagara</option>
+                    <option>Nyaruguru</option>
+                    <option>Nyamagabe</option>
+                    <option>Ruhango</option>
+                    <option>Muhanga</option>
+                    <option>Kamonyi</option>
+
+                    <option>Rwamagana</option>
+                    <option>Kayonza</option>
+                    <option>Kirehe</option>
+                    <option>Ngoma</option>
+                    <option>Bugesera</option>
+                    <option>Gatsibo</option>
+                    <option>Nyagatare</option>
+
+                    <option>Rubavu</option>
+                    <option>Karongi</option>
+                    <option>Rusizi</option>
+                    <option>Nyamasheke</option>
+                    <option>Rutsiro</option>
+                    <option>Ngororero</option>
+                </select>
+            </div>
+
+            <!-- Sector -->
+            <div class="mb-3">
+                <label class="form-label">Sector</label>
+                <select class="form-select" id="sector">
+                    <option value="">Select Sector</option>
+                </select>
+            </div>
+
+            <!-- Issue Type -->
+            <div class="mb-3">
+                <label class="form-label">Issue Type</label>
+                <select class="form-select" id="issueType">
+                    <option value="">Select issue</option>
+                    <option>Power Outage</option>
+                    <option>Low Voltage</option>
+                    <option>Damaged Pole</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <!-- Description -->
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea class="form-control" id="description" rows="4" placeholder="Describe the issue (English or Kinyarwanda)"></textarea>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn btn-primary w-100">Submit Report</button>
+
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center p-3 mt-5">
+        <p>© 2026 Rwanda E-Solve</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+
+        // Dynamic sectors
+        function updateSectors() {
+            let district = document.getElementById("district").value;
+            let sector = document.getElementById("sector");
+
+            let sectors = {
+                Gasabo: ["Kimironko", "Remera", "Kacyiru"],
+                Kicukiro: ["Kagarama", "Kanombe", "Nyarugunga"],
+                Nyarugenge: ["Nyamirambo", "Gitega", "Kimisagara"],
+
+                Musanze: ["Muhoza", "Cyuve", "Busogo"],
+                Burera: ["Butaro", "Kinoni", "Cyanika"],
+                Gakenke: ["Gakenke", "Rushashi", "Janja"],
+                Gicumbi: ["Byumba", "Miyove", "Mutete"],
+                Rulindo: ["Base", "Bushoki", "Kinihira"],
+
+                Huye: ["Ngoma", "Tumba", "Huye"],
+                Nyanza: ["Busasamana", "Mukingo", "Kigoma"],
+                Gisagara: ["Kansi", "Save", "Muganza"],
+                Nyaruguru: ["Kibeho", "Munini", "Ruheru"],
+                Nyamagabe: ["Gasaka", "Kitabi", "Tare"],
+                Ruhango: ["Byimana", "Kinihira", "Ntongwe"],
+                Muhanga: ["Nyamabuye", "Cyeza", "Shyogwe"],
+                Kamonyi: ["Gacurabwenge", "Rukoma", "Kayenzi"],
+
+                Rwamagana: ["Fumbwe", "Gahengeri", "Karenge"],
+                Kayonza: ["Mukarange", "Rwinkwavu", "Kabarondo"],
+                Kirehe: ["Kirehe", "Mahama", "Mpanga"],
+                Ngoma: ["Kibungo", "Remera", "Rukira"],
+                Bugesera: ["Nyamata", "Ntarama", "Rilima"],
+                Gatsibo: ["Kabarore", "Kageyo", "Gitoki"],
+                Nyagatare: ["Nyagatare", "Karama", "Rwimiyaga"],
+
+                Rubavu: ["Gisenyi", "Nyamyumba", "Mudende"],
+                Karongi: ["Bwishyura", "Gitesi", "Rubengera"],
+                Rusizi: ["Kamembe", "Gihundwe", "Nyakabuye"],
+                Nyamasheke: ["Kagano", "Ruharambuga", "Bushekeri"],
+                Rutsiro: ["Gihango", "Mukura", "Musasa"],
+                Ngororero: ["Kabaya", "Hindiro", "Ndaro"]
+            };
+
+            sector.innerHTML = '<option value="">Select Sector</option>';
+
+            if (sectors[district]) {
+                sectors[district].forEach(function(sec) {
+                    let option = document.createElement("option");
+                    option.text = sec;
+                    sector.add(option);
+                });
+            }
+        }
+
+        // Form submission + save to localStorage
+        document.getElementById("reportForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            let name = document.getElementById("name").value.trim();
+            let district = document.getElementById("district").value;
+            let sector = document.getElementById("sector").value;
+            let issueType = document.getElementById("issueType").value;
+            let description = document.getElementById("description").value.trim();
+
+            if (name === "" || district === "" || sector === "" || issueType === "" || description === "") {
+                alert("Please fill in all fields!");
+                return;
+            }
+
+            // Create report object
+            let report = { name, district, sector, issueType, description };
+
+            // Get existing reports
+            let reports = JSON.parse(localStorage.getItem("reports")) || [];
+
+            // Add new report
+            reports.push(report);
+
+            // Save
+            localStorage.setItem("reports", JSON.stringify(reports));
+
+            alert("Report submitted successfully!");
+
+            document.getElementById("reportForm").reset();
+        });
+
+    </script>
+
+</body>
+</html>
